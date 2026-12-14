@@ -1,1963 +1,508 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Riyan SMM Panel — Instagram, Telegram, YouTube &amp; WhatsApp Growth</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    // Configure Tailwind theme palette and typography for Riyan SMM Panel
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            canvas: '#090d16',
-            panel: '#111827',
-            surface: '#172033',
-            line: '#233049',
-            emeraldacc: '#10b981',
-            violetacc: '#8b5cf6',
-            goldacc: '#f59e0b',
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Riyan SMM Panel</title>
   <style>
-    /* Base dark slate styling and smooth scroll behavior */
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #192237;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: #26324d;
     }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #090d16;
-      color: #f8fafc;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; background: var(--card); border: 1px solid var(--border);
+      padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
     }
-
-    /* Subtle depth and glow accents */
-    .panel-card {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.98) 0%, rgba(15, 22, 36, 0.98) 100%);
-      border: 1px solid #233049;
+    .brand h1 { font-size: 1.25rem; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.85rem;
     }
-    .glow-violet {
-      box-shadow: 0 12px 32px -12px rgba(139, 92, 246, 0.25);
+    .badge strong { color: var(--success); }
+    button {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
-    .glow-emerald {
-      box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.22);
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+    button.danger { background: var(--danger); }
+    button.success { background: var(--success); color: #052e16; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 18px;
     }
-    .glow-gold {
-      box-shadow: 0 12px 32px -12px rgba(245, 158, 11, 0.18);
+    h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; margin-top: 10px; }
+    input, select {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem;
     }
-
-    /* Custom sleek scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .msg {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.9rem;
+      display: none;
     }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #283754;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #8b5cf6;
-    }
+    .msg.show { display: block; }
+    .msg.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); color: #a7f3d0; }
+    .msg.err { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fecaca; }
+    .hidden { display: none !important; }
+    .owner-link-row { margin-top: 14px; text-align: center; }
+    .owner-link-row button { background: transparent; color: var(--muted); font-size: 0.8rem; text-decoration: underline; padding: 4px 8px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-canvas text-slate-100 selection:bg-violetacc selection:text-white">
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Riyan SMM Panel</h1>
+        <p id="statusSubtext">Sign in with your Gmail & Password to add balance and place orders</p>
+      </div>
+      <div class="header-actions" id="loggedInBar" class="hidden">
+        <div class="badge" id="userBadge">Client</div>
+        <div class="badge">Balance: <strong id="balanceDisplay">₹0.00</strong></div>
+        <button class="secondary" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none" aria-live="polite"></div>
+    <div id="alertBox" class="msg"></div>
 
-  <!-- Full-Screen QR Preview Modal -->
-  <div id="qr-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeQrPreviewModal(event)">
-    <div class="w-full max-w-sm rounded-2xl panel-card p-5 shadow-2xl space-y-4 border border-line" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between border-b border-line pb-3">
+    <!-- CLIENT AUTH SECTION -->
+    <section id="authSection" class="card">
+      <div class="grid-2">
         <div>
-          <h3 class="text-sm font-extrabold text-white">Riyan SMM Panel — UPI QR Code</h3>
-          <p id="qr-modal-subtitle" class="text-[11px] text-slate-400">Scan with any UPI app to pay</p>
-        </div>
-        <button type="button" onclick="closeQrPreviewModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition" aria-label="Close QR modal">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
+          <h2>Client Sign Up (Gmail + Password)</h2>
+          <form id="signupForm">
+            <label for="signupEmail">Gmail Address</label>
+            <input type="email" id="signupEmail" placeholder="client@gmail.com" required />
 
-      <div id="qr-modal-stage" class="rounded-2xl bg-white p-4 flex items-center justify-center min-h-[248px]"></div>
+            <label for="signupPassword">Create Password (min 6 chars)</label>
+            <input type="password" id="signupPassword" minlength="6" placeholder="••••••••" required />
 
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="downloadCurrentQrCode()" class="flex-1 py-2.5 px-3 rounded-xl bg-emeraldacc hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-download"></i> Download QR
-        </button>
-        <button type="button" onclick="closeQrPreviewModal()" class="py-2.5 px-4 rounded-xl bg-surface hover:bg-slate-700 border border-line text-slate-200 text-xs font-semibold transition">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-canvas/95 backdrop-blur-md border-b border-line">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-
-      <!-- Custom Riyan SMM Panel Monogram Logo + Bold Wordmark -->
-      <a href="#section-new-order" class="flex items-center gap-3 group shrink-0">
-        <!-- Custom SVG Monogram Emblem: 'R' inside geometric emerald-violet-gold badge -->
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldacc via-violetacc to-goldacc p-[1.5px] shadow-lg group-hover:scale-[1.03] transition">
-          <svg viewBox="0 0 48 48" class="w-full h-full rounded-[14px] bg-panel" role="img" aria-label="Riyan SMM Panel Logo">
-            <defs>
-              <linearGradient id="riyanBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#10b981" />
-                <stop offset="52%" stop-color="#8b5cf6" />
-                <stop offset="100%" stop-color="#f59e0b" />
-              </linearGradient>
-              <linearGradient id="riyanGoldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#fbbf24" />
-                <stop offset="100%" stop-color="#10b981" />
-              </linearGradient>
-            </defs>
-            <!-- Outer Hexagonal / Geometric Frame -->
-            <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="#0f172a" stroke="url(#riyanBadgeGrad)" stroke-width="2.2" />
-            <!-- Inner Subtle Geometric Accent -->
-            <polygon points="24,8 37.5,16 37.5,32 24,40 10.5,32 10.5,16" fill="none" stroke="url(#riyanGoldAccent)" stroke-width="0.9" stroke-opacity="0.45" />
-            <!-- Bold Geometric 'R' Monogram -->
-            <path d="M17.5 34V14H25.8C29.4 14 31.6 15.9 31.6 19.1C31.6 21.7 30.1 23.4 27.6 24L32.2 34H27.9L24 25.1H21.2V34H17.5ZM21.2 21.9H25.4C27.1 21.9 28.1 21 28.1 19.4C28.1 17.8 27.1 17 25.4 17H21.2V21.9Z" fill="url(#riyanBadgeGrad)" />
-            <!-- Gold Spark Accent -->
-            <circle cx="34.5" cy="13.5" r="2.1" fill="#f59e0b" />
-          </svg>
+            <div style="margin-top: 14px;">
+              <button type="submit">Create Client Account</button>
+            </div>
+          </form>
         </div>
 
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-base sm:text-lg font-black tracking-tight text-white">
-              Riyan <span class="bg-gradient-to-r from-emeraldacc via-violet-400 to-goldacc bg-clip-text text-transparent">SMM Panel</span>
-            </span>
-            <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-goldacc/15 text-amber-300 border border-goldacc/35">
-              <i class="fa-solid fa-crown text-[9px]"></i> Owner Workspace
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Instagram • Telegram • YouTube • WhatsApp</p>
+          <h2>Client Login</h2>
+          <form id="loginForm">
+            <label for="loginEmail">Gmail Address</label>
+            <input type="email" id="loginEmail" placeholder="client@gmail.com" required />
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+
+            <div style="margin-top: 14px;">
+              <button type="submit" class="success">Login to Panel</button>
+            </div>
+          </form>
         </div>
-      </a>
-
-      <!-- One-Click Section Jump Links -->
-      <nav aria-label="Panel sections" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
-        <a href="#section-new-order" class="px-2.5 py-1.5 rounded-xl bg-panel hover:bg-violetacc/20 border border-line hover:border-violetacc/50 text-xs font-bold text-slate-200 hover:text-white transition whitespace-nowrap">
-          <i class="fa-solid fa-cart-plus text-violet-400 mr-1"></i>New Order &amp; Services
-        </a>
-        <a href="#section-add-funds" class="px-2.5 py-1.5 rounded-xl bg-panel hover:bg-emeraldacc/20 border border-line hover:border-emeraldacc/50 text-xs font-bold text-slate-200 hover:text-white transition whitespace-nowrap">
-          <i class="fa-solid fa-qrcode text-emeraldacc mr-1"></i>Add Funds &amp; UPI QR
-        </a>
-        <a href="#section-orders" class="px-2.5 py-1.5 rounded-xl bg-panel hover:bg-violetacc/20 border border-line hover:border-violetacc/50 text-xs font-bold text-slate-200 hover:text-white transition whitespace-nowrap">
-          <i class="fa-solid fa-clock-rotate-left text-violet-400 mr-1"></i>Orders
-        </a>
-        <a href="#section-admin" class="px-2.5 py-1.5 rounded-xl bg-goldacc/15 hover:bg-goldacc/25 border border-goldacc/35 text-xs font-bold text-amber-200 transition whitespace-nowrap">
-          <i class="fa-solid fa-sliders text-goldacc mr-1"></i>Admin Panel
-        </a>
-      </nav>
-
-      <!-- Right Controls: Owner Free Balance Button + Live INR Wallet Pill -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onclick="creditOwnerFreeBalance(1000)"
-          title="Instantly add ₹1,000 Owner Balance to your wallet"
-          class="px-3 py-2 rounded-xl bg-gradient-to-r from-violetacc/25 to-goldacc/20 hover:from-violetacc/35 hover:to-goldacc/30 border border-violetacc/45 text-white text-xs font-extrabold transition active:scale-[0.98] flex items-center gap-1.5 whitespace-nowrap"
-        >
-          <i class="fa-solid fa-wand-magic-sparkles text-goldacc"></i>
-          <span>+₹1,000 Owner Free</span>
-        </button>
-
-        <a
-          href="#section-add-funds"
-          title="Current Wallet Balance (INR)"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emeraldacc/15 hover:bg-emeraldacc/25 border border-emeraldacc/40 text-emerald-300 transition whitespace-nowrap"
-        >
-          <i class="fa-solid fa-wallet text-xs text-emeraldacc"></i>
-          <span id="header-wallet-balance" class="text-xs sm:text-sm font-black tracking-tight">₹1,000.00</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Workspace Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6">
-
-    <!-- Top Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="rounded-2xl panel-card p-4 glow-emerald">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Wallet Balance</span>
-          <i class="fa-solid fa-wallet text-emeraldacc text-sm"></i>
-        </div>
-        <div id="kpi-wallet-balance" class="text-lg sm:text-2xl font-black text-emerald-400 mt-1.5">₹1,000.00</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Ready for instant orders</div>
       </div>
 
-      <div class="rounded-2xl panel-card p-4 glow-violet">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Total Orders</span>
-          <i class="fa-solid fa-bag-shopping text-violet-400 text-sm"></i>
-        </div>
-        <div id="kpi-total-orders" class="text-lg sm:text-2xl font-black text-white mt-1.5">0</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">All placed orders</div>
-      </div>
-
-      <div class="rounded-2xl panel-card p-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Active Spend</span>
-          <i class="fa-solid fa-indian-rupee-sign text-violet-400 text-sm"></i>
-        </div>
-        <div id="kpi-active-spend" class="text-lg sm:text-2xl font-black text-violet-300 mt-1.5">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Excludes cancelled orders</div>
-      </div>
-
-      <div class="rounded-2xl panel-card p-4 glow-gold">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-400">Active Services</span>
-          <i class="fa-solid fa-layer-group text-goldacc text-sm"></i>
-        </div>
-        <div id="kpi-total-services" class="text-lg sm:text-2xl font-black text-amber-300 mt-1.5">12</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">IG • TG • YT • WhatsApp</div>
+      <div class="owner-link-row">
+        <button type="button" id="openOwnerGateBtn">Owner Access</button>
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 1 & 2: NEW ORDER + COMPLETE SERVICE CATALOG (LEFT) &
-                         ADD FUNDS + UPI QR CODE (RIGHT)
-    ===================================================================== -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- OWNER LOGIN / SETUP GATE -->
+    <section id="ownerGateSection" class="card hidden">
+      <h2>Owner Restricted Access</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+        Only the panel owner can unlock owner controls. Set your own Owner Email, Password, and PIN on first setup.
+      </p>
+      <form id="ownerLoginForm">
+        <label for="ownerEmailInput">Owner Email</label>
+        <input type="email" id="ownerEmailInput" placeholder="your-owner-email@gmail.com" required />
 
-      <!-- Left 7 Columns: New Order & Complete Service Catalog -->
-      <section id="section-new-order" class="lg:col-span-7 rounded-2xl panel-card p-4 sm:p-6 glow-violet space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-line">
-          <div>
-            <h1 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-bolt text-emeraldacc"></i>
-              New Order &amp; Service Catalog
-            </h1>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Select a service from Instagram, Telegram, YouTube, or WhatsApp, enter link &amp; quantity, and place your order.
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="creditOwnerFreeBalance(500)"
-            class="px-3 py-1.5 rounded-xl bg-emeraldacc/15 hover:bg-emeraldacc/25 border border-emeraldacc/35 text-emerald-300 text-xs font-bold transition"
-          >
-            <i class="fa-solid fa-plus mr-1"></i>Add ₹500 Free
-          </button>
+        <label for="ownerPasswordInput">Owner Password</label>
+        <input type="password" id="ownerPasswordInput" placeholder="Strong owner password" required />
+
+        <label for="ownerPinInput">Owner Security PIN (4–8 digits)</label>
+        <input type="password" id="ownerPinInput" minlength="4" maxlength="8" placeholder="Enter PIN" required />
+
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" id="ownerSubmitBtn">Unlock Owner Panel</button>
+          <button type="button" class="secondary" id="backToClientBtn">Back to Client Login</button>
         </div>
+      </form>
+    </section>
 
-        <!-- Category Filter Pills -->
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-2">1. Platform Category</label>
-          <div id="category-filter-pills" class="flex flex-wrap gap-2">
-            <button type="button" data-cat="All" onclick="setCategoryFilter('All')" class="cat-pill px-3.5 py-2 rounded-xl border border-violetacc bg-violetacc/25 text-white text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-border-all text-violet-300"></i> All Services
-            </button>
-            <button type="button" data-cat="Instagram" onclick="setCategoryFilter('Instagram')" class="cat-pill px-3.5 py-2 rounded-xl border border-line bg-surface text-slate-300 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-brands fa-instagram text-pink-400"></i> Instagram
-            </button>
-            <button type="button" data-cat="Telegram" onclick="setCategoryFilter('Telegram')" class="cat-pill px-3.5 py-2 rounded-xl border border-line bg-surface text-slate-300 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-brands fa-telegram text-sky-400"></i> Telegram
-            </button>
-            <button type="button" data-cat="YouTube" onclick="setCategoryFilter('YouTube')" class="cat-pill px-3.5 py-2 rounded-xl border border-line bg-surface text-slate-300 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-brands fa-youtube text-red-400"></i> YouTube
-            </button>
-            <button type="button" data-cat="WhatsApp" onclick="setCategoryFilter('WhatsApp')" class="cat-pill px-3.5 py-2 rounded-xl border border-line bg-surface text-slate-300 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-brands fa-whatsapp text-emeraldacc"></i> WhatsApp
-            </button>
-          </div>
-        </div>
-
-        <!-- Order Form -->
-        <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
-          <!-- Service Dropdown -->
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="order-service-select" class="block text-xs font-bold text-slate-300">
-                2. Choose Service
-              </label>
-              <span id="filtered-service-count" class="text-[11px] font-bold text-violet-300">12 services</span>
-            </div>
-            <select
-              id="order-service-select"
-              onchange="onOrderServiceSelect()"
-              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-line text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-violetacc"
-            ></select>
-          </div>
-
-          <!-- Active Service Detail Card -->
-          <div id="active-service-card" class="rounded-xl bg-surface border border-violetacc/35 p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span id="detail-srv-id" class="px-2 py-0.5 rounded-md bg-violetacc/25 text-violet-200 text-[11px] font-extrabold">#101</span>
-                <span id="detail-srv-cat" class="px-2 py-0.5 rounded-md bg-panel text-slate-200 text-[11px] font-bold border border-line">Instagram</span>
-              </div>
-              <span id="detail-srv-rate" class="text-sm font-black text-emerald-400">₹149.00 / 1,000</span>
-            </div>
-            <div id="detail-srv-name" class="text-xs sm:text-sm font-extrabold text-white">Instagram Followers [High Quality • Non-Drop]</div>
-            <p id="detail-srv-desc" class="text-xs text-slate-400 leading-relaxed">
-              Steady followers for public Instagram accounts with refill protection.
-            </p>
-            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-line text-[11px]">
-              <div class="rounded-lg bg-panel px-2.5 py-1.5 border border-line">
-                <span class="text-slate-400 block text-[10px]">Min Quantity</span>
-                <strong id="detail-srv-min" class="text-white font-bold">50</strong>
-              </div>
-              <div class="rounded-lg bg-panel px-2.5 py-1.5 border border-line">
-                <span class="text-slate-400 block text-[10px]">Max Quantity</span>
-                <strong id="detail-srv-max" class="text-white font-bold">50,000</strong>
-              </div>
-              <div class="rounded-lg bg-panel px-2.5 py-1.5 border border-line">
-                <span class="text-slate-400 block text-[10px]">Delivery Speed</span>
-                <strong id="detail-srv-speed" class="text-emerald-300 font-bold">5K/Day</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- Link / Username Input -->
-          <div>
-            <label for="order-target-link" class="block text-xs font-bold text-slate-300 mb-1">
-              3. Target Link or @Username
-            </label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-xs">
-                <i class="fa-solid fa-link"></i>
-              </span>
-              <input
-                type="text"
-                id="order-target-link"
-                required
-                placeholder="https://instagram.com/username, @telegram_channel, or YouTube URL"
-                class="w-full pl-9 pr-3.5 py-3 rounded-xl bg-surface border border-line text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violetacc"
-              />
-            </div>
-            <p class="text-[11px] text-slate-400 mt-1">Ensure the target profile, group, channel, or video is public.</p>
-          </div>
-
-          <!-- Quantity + Quick Presets (100, 500, 1000, 5000, 10000) -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label for="order-quantity-input" class="text-xs font-bold text-slate-300">
-                4. Quantity
-              </label>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="applyQuantityPreset(100)" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-violetacc/25 border border-line hover:border-violetacc text-[11px] font-bold text-violet-200 transition">100</button>
-                <button type="button" onclick="applyQuantityPreset(500)" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-violetacc/25 border border-line hover:border-violetacc text-[11px] font-bold text-violet-200 transition">500</button>
-                <button type="button" onclick="applyQuantityPreset(1000)" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-violetacc/25 border border-line hover:border-violetacc text-[11px] font-bold text-violet-200 transition">1000</button>
-                <button type="button" onclick="applyQuantityPreset(5000)" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-violetacc/25 border border-line hover:border-violetacc text-[11px] font-bold text-violet-200 transition">5000</button>
-                <button type="button" onclick="applyQuantityPreset(10000)" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-violetacc/25 border border-line hover:border-violetacc text-[11px] font-bold text-violet-200 transition">10000</button>
-              </div>
-            </div>
-            <input
-              type="number"
-              id="order-quantity-input"
-              required
-              min="1"
-              step="1"
-              placeholder="Enter quantity (e.g. 1000)"
-              oninput="recalculateOrderCharge()"
-              class="w-full px-3.5 py-3 rounded-xl bg-surface border border-line text-xs sm:text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-violetacc"
-            />
-            <p id="order-range-note" class="text-[11px] text-slate-400 mt-1">Allowed range: Min 50 — Max 50,000</p>
-          </div>
-
-          <!-- Live Total Charge Box -->
-          <div class="rounded-xl bg-surface border border-emeraldacc/35 p-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold text-slate-200">Total Order Charge:</span>
-              <p id="order-insufficient-msg" class="text-[11px] text-rose-400 font-semibold hidden mt-0.5">
-                Wallet balance is lower than charge. Click "+₹500 Free" or add funds on the right.
-              </p>
-            </div>
-            <span id="order-live-charge" class="text-lg sm:text-xl font-black text-emerald-400">₹0.00</span>
-          </div>
-
-          <!-- Submit Order Button -->
-          <button
-            type="submit"
-            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-violetacc via-purple-600 to-emeraldacc hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition active:scale-[0.99] flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-paper-plane"></i>
-            Place Order
-          </button>
-        </form>
-
-        <!-- Searchable & Clickable Complete Service Catalog -->
-        <div class="pt-4 border-t border-line space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
-                Complete Service Catalog
-              </h2>
-              <p class="text-[11px] text-slate-400">Click any service card to load it directly into the order form.</p>
-            </div>
-            <div class="relative w-full sm:w-56">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input
-                type="search"
-                id="catalog-search-input"
-                oninput="renderServiceCatalogCards()"
-                placeholder="Search followers, views, members..."
-                class="w-full pl-8 pr-3 py-2 rounded-xl bg-surface border border-line text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violetacc"
-              />
-            </div>
-          </div>
-
-          <div id="service-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-      </section>
-
-      <!-- Right 5 Columns: Add Funds & UPI QR Code -->
-      <section id="section-add-funds" class="lg:col-span-5 rounded-2xl panel-card p-4 sm:p-6 glow-emerald space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-line">
-          <div>
-            <h2 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-qrcode text-emeraldacc"></i>
-              Add Funds &amp; UPI QR Code
-            </h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Scan UPI QR, upload custom QR, or credit balance directly to your wallet.
-            </p>
-          </div>
-          <span id="qr-mode-pill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emeraldacc/15 text-emerald-300 border border-emeraldacc/35">
-            Standard QR
-          </span>
-        </div>
-
-        <!-- QR Code Box + View / Download -->
-        <div class="rounded-xl bg-surface border border-line p-4 flex flex-col sm:flex-row items-center gap-4">
-          <div class="flex flex-col items-center shrink-0">
-            <div id="qr-preview-box" class="w-36 h-36 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg border-2 border-emeraldacc/40 overflow-hidden"></div>
-            <div class="flex items-center gap-1.5 mt-2">
-              <button type="button" onclick="openQrPreviewModal()" class="px-2.5 py-1 rounded-lg bg-panel hover:bg-slate-700 border border-line text-[11px] font-bold text-violet-300 transition">
-                <i class="fa-solid fa-expand mr-1"></i>View
-              </button>
-              <button type="button" onclick="downloadCurrentQrCode()" class="px-2.5 py-1 rounded-lg bg-panel hover:bg-slate-700 border border-line text-[11px] font-bold text-emerald-300 transition">
-                <i class="fa-solid fa-download mr-1"></i>Save
-              </button>
-            </div>
-          </div>
-
-          <div class="flex-1 space-y-2.5 text-xs w-full">
-            <div class="flex items-center justify-between bg-panel border border-line rounded-xl px-3 py-2">
-              <span class="text-[11px] text-slate-400">UPI ID:</span>
-              <button type="button" onclick="copyUpiAddress()" class="font-mono font-bold text-emerald-300 hover:text-emerald-200 flex items-center gap-1.5">
-                <span id="display-upi-id">riyansmm@upi</span>
-                <i class="fa-regular fa-copy text-[11px]"></i>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-violetacc/15 text-violet-200 text-[10px] font-bold">FamPay</span>
-              <span class="px-2 py-0.5 rounded-md bg-emeraldacc/15 text-emerald-200 text-[10px] font-bold">GPay</span>
-              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-200 text-[10px] font-bold">PhonePe</span>
-              <span class="px-2 py-0.5 rounded-md bg-goldacc/15 text-amber-200 text-[10px] font-bold">Paytm</span>
-            </div>
-
-            <p class="text-[11px] text-slate-400 leading-relaxed">
-              Enter amount and 12-digit UTR to log a UTR top-up, or leave UTR empty to credit balance immediately.
-            </p>
-          </div>
-        </div>
-
-        <!-- Custom QR Upload / Replace -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetacc/20 hover:bg-violetacc/30 border border-violetacc/45 text-violet-200 text-xs font-bold cursor-pointer transition">
-            <i class="fa-solid fa-image"></i>
-            <span>Upload / Replace Custom QR</span>
-            <input
-              type="file"
-              id="qr-upload-input"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
-              onchange="handleQrImageUpload(event)"
-              class="hidden"
-            />
-          </label>
-
-          <button
-            type="button"
-            id="restore-default-qr-btn"
-            onclick="restoreDefaultQrCode()"
-            class="hidden px-3 py-2 rounded-xl bg-surface hover:bg-rose-500/15 border border-line hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs font-semibold transition"
-          >
-            <i class="fa-solid fa-rotate-left mr-1"></i>Default QR
-          </button>
-        </div>
-
-        <!-- Quick Presets + Amount + 12-Digit UTR Form -->
-        <form id="add-funds-form" onsubmit="handleAddFundsSubmit(event)" class="space-y-3.5 pt-2 border-t border-line">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">Quick Amount Presets (INR)</label>
-            <div class="grid grid-cols-4 gap-2">
-              <button type="button" onclick="setFundPreset(100)" class="py-2 rounded-xl bg-surface hover:bg-emeraldacc/20 border border-line hover:border-emeraldacc text-xs font-extrabold text-emerald-300 transition">₹100</button>
-              <button type="button" onclick="setFundPreset(500)" class="py-2 rounded-xl bg-surface hover:bg-emeraldacc/20 border border-line hover:border-emeraldacc text-xs font-extrabold text-emerald-300 transition">₹500</button>
-              <button type="button" onclick="setFundPreset(1000)" class="py-2 rounded-xl bg-surface hover:bg-emeraldacc/20 border border-line hover:border-emeraldacc text-xs font-extrabold text-emerald-300 transition">₹1000</button>
-              <button type="button" onclick="setFundPreset(2500)" class="py-2 rounded-xl bg-surface hover:bg-emeraldacc/20 border border-line hover:border-emeraldacc text-xs font-extrabold text-emerald-300 transition">₹2500</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="fund-amount-field" class="block text-xs font-bold text-slate-300 mb-1">Amount (₹)</label>
-              <input
-                type="number"
-                id="fund-amount-field"
-                min="10"
-                max="500000"
-                step="1"
-                value="500"
-                required
-                class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-emeraldacc"
-              />
-            </div>
-
-            <div>
-              <label for="fund-utr-field" class="block text-xs font-bold text-slate-300 mb-1">12-Digit UTR (Optional)</label>
-              <input
-                type="text"
-                id="fund-utr-field"
-                maxlength="20"
-                placeholder="e.g. 512984003192"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs sm:text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emeraldacc"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-3 px-4 rounded-xl bg-emeraldacc hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition active:scale-[0.99] flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-circle-plus"></i>
-            Add Balance / Submit UTR
-          </button>
-        </form>
-
-        <!-- Submitted UTR Log -->
-        <div class="pt-3 border-t border-line">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-200">UTR Payment Submissions</span>
-            <span id="utr-submissions-badge" class="text-[11px] text-slate-400">0 entries</span>
-          </div>
-          <div id="utr-submissions-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs">
-            <p class="text-[11px] text-slate-500">No UTR submissions yet.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =====================================================================
-         SECTION 3: ORDERS TABLE WITH STATUS FILTER & BADGES
-    ===================================================================== -->
-    <section id="section-orders" class="rounded-2xl panel-card p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-line">
-        <div>
-          <h2 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
-            <i class="fa-solid fa-table-list text-violet-400"></i>
-            Orders History
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">View order ID, service, target link/username, quantity, charge (₹), and status.</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <label for="orders-status-filter" class="text-xs font-semibold text-slate-400">Filter Status:</label>
-          <select
-            id="orders-status-filter"
-            onchange="renderOrdersSection()"
-            class="px-3 py-2 rounded-xl bg-surface border border-line text-xs font-bold text-white focus:outline-none focus:border-violetacc"
-          >
-            <option value="ALL">All Orders</option>
-            <option value="Pending">Pending</option>
-            <option value="Processing">Processing</option>
-            <option value="Completed">Completed</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
-        </div>
+    <!-- CLIENT DASHBOARD -->
+    <section id="clientDashboard" class="hidden">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="orderTab">New Order</button>
+        <button type="button" class="tab-btn secondary" data-tab="depositTab">Deposit Balance</button>
+        <button type="button" class="tab-btn secondary" data-tab="historyTab">My Orders & Deposits</button>
       </div>
 
-      <div id="orders-empty-box" class="py-10 text-center rounded-xl bg-surface/70 border border-dashed border-line">
-        <div class="w-12 h-12 rounded-2xl bg-panel text-violet-400 flex items-center justify-center mx-auto mb-2.5 text-lg border border-line">
-          <i class="fa-solid fa-inbox"></i>
-        </div>
-        <h3 class="text-sm font-bold text-white">No orders found</h3>
-        <p class="text-xs text-slate-400 mt-1">Place an order above to see it tracked here.</p>
+      <!-- NEW ORDER TAB -->
+      <div id="orderTab" class="card">
+        <h2>Place SMM Order</h2>
+        <form id="orderForm">
+          <label for="serviceSelect">Select Service</label>
+          <select id="serviceSelect"></select>
+
+          <label for="orderLink">Target Link / Username</label>
+          <input type="text" id="orderLink" placeholder="https://instagram.com/yourprofile" required />
+
+          <label for="orderQty">Quantity</label>
+          <input type="number" id="orderQty" min="10" step="1" value="100" required />
+
+          <p style="margin-top: 12px; font-size: 0.95rem;">
+            Estimated Charge: <strong id="orderTotalPreview">₹0.00</strong>
+          </p>
+
+          <div style="margin-top: 14px;">
+            <button type="submit">Submit Order</button>
+          </div>
+        </form>
       </div>
 
-      <!-- Mobile Responsive Cards -->
-      <div id="orders-mobile-cards" class="grid grid-cols-1 gap-3 md:hidden"></div>
+      <!-- DEPOSIT TAB -->
+      <div id="depositTab" class="card hidden">
+        <h2>Deposit / Add Funds</h2>
+        <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 10px;">
+          Enter deposit amount and payment reference (UPI/Txn ID). Balance will be credited after owner approval.
+        </p>
+        <form id="depositForm">
+          <label for="depositAmount">Amount (₹)</label>
+          <input type="number" id="depositAmount" min="10" step="1" placeholder="100" required />
 
-      <!-- Desktop Orders Table -->
-      <div id="orders-desktop-wrap" class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+          <label for="depositRef">Payment / UPI Reference ID</label>
+          <input type="text" id="depositRef" placeholder="UPI123456789" required />
+
+          <div style="margin-top: 14px;">
+            <button type="submit" class="success">Request Deposit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- HISTORY TAB -->
+      <div id="historyTab" class="card hidden">
+        <h2>My Orders</h2>
+        <table>
           <thead>
-            <tr class="border-b border-line text-[11px] uppercase tracking-wider text-slate-400">
-              <th class="py-3 px-3">Order ID</th>
-              <th class="py-3 px-3">Service</th>
-              <th class="py-3 px-3">Target Link / Username</th>
-              <th class="py-3 px-3">Quantity</th>
-              <th class="py-3 px-3">Charge (₹)</th>
-              <th class="py-3 px-3">Status</th>
+            <tr>
+              <th>ID</th>
+              <th>Service</th>
+              <th>Link</th>
+              <th>Qty</th>
+              <th>Charge</th>
+              <th>Status</th>
             </tr>
           </thead>
-          <tbody id="orders-desktop-tbody" class="divide-y divide-line/70 text-xs"></tbody>
+          <tbody id="clientOrdersBody"></tbody>
+        </table>
+
+        <h2 style="margin-top: 22px;">My Deposits</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="clientDepositsBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- =====================================================================
-         SECTION 4: ADMIN CONTROL PANEL
-    ===================================================================== -->
-    <section id="section-admin" class="rounded-2xl panel-card border border-goldacc/40 p-4 sm:p-6 glow-gold space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-line">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-goldacc/15 text-amber-300 border border-goldacc/35 mb-1.5">
-            <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
-          </span>
-          <h2 class="text-lg sm:text-xl font-black text-white">Balance Credit, Order Status, UTR Approval, Services &amp; API</h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Credit instant owner/wallet balance, update order status (auto-refunds on Cancelled), verify UTRs, add services, and configure SMM API.
-          </p>
-        </div>
-      </div>
+    <!-- OWNER ADMIN DASHBOARD (ONLY FOR VERIFIED OWNER) -->
+    <section id="ownerDashboard" class="hidden">
+      <div class="card">
+        <h2>Owner Control Panel (Restricted)</h2>
+        <p style="color: var(--muted); font-size: 0.85rem;">
+          Approve client deposits, manage order statuses, and add custom services.
+        </p>
 
-      <!-- 1. Instant Owner / Wallet Balance Credit -->
-      <div class="rounded-2xl bg-surface border border-line p-4 sm:p-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <h3 style="margin-top: 18px; font-size: 1rem;">Pending & All Deposit Requests</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Client Gmail</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ownerDepositsBody"></tbody>
+        </table>
+
+        <h3 style="margin-top: 22px; font-size: 1rem;">All Client Orders</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Qty</th>
+              <th>Charge</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="ownerOrdersBody"></tbody>
+        </table>
+
+        <h3 style="margin-top: 22px; font-size: 1rem;">Add New Service</h3>
+        <form id="addServiceForm" class="grid-2">
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-              <i class="fa-solid fa-coins text-goldacc"></i>
-              1. Instant Owner / Wallet Balance Credit
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Credit balance directly to the account/wallet with a label or note.
-            </p>
+            <label for="newServiceName">Service Name</label>
+            <input type="text" id="newServiceName" placeholder="Instagram Followers - High Quality" required />
           </div>
-
-          <form id="admin-credit-form" onsubmit="handleAdminCreditBalance(event)" class="flex flex-wrap items-center gap-2.5">
-            <input
-              type="text"
-              id="admin-credit-target"
-              placeholder="Account / Owner Note (e.g. Owner Wallet)"
-              class="px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white placeholder-slate-500 focus:outline-none focus:border-goldacc w-full sm:w-52"
-            />
-            <input
-              type="number"
-              id="admin-credit-amount"
-              min="1"
-              max="1000000"
-              step="0.01"
-              value="1000"
-              required
-              class="px-3 py-2.5 rounded-xl bg-panel border border-line text-xs font-bold text-emerald-300 focus:outline-none focus:border-goldacc w-32"
-            />
-            <button
-              type="submit"
-              class="px-4 py-2.5 rounded-xl bg-goldacc hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 whitespace-nowrap"
-            >
-              <i class="fa-solid fa-bolt"></i> Credit Balance
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <!-- 2. Admin Order Status Control (with Auto-Refund on Cancelled) -->
-      <div class="rounded-2xl bg-surface border border-line p-4 sm:p-5">
-        <div class="mb-3">
-          <h3 class="text-sm sm:text-base font-extrabold text-white">2. Order Status Management</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Set status to <strong>Pending</strong>, <strong>Processing</strong>, <strong>Completed</strong>, or <strong>Cancelled</strong> (automatically refunds order charge to wallet).</p>
-        </div>
-
-        <div id="admin-orders-empty" class="py-6 text-center text-xs text-slate-400">
-          No orders to manage right now.
-        </div>
-
-        <div id="admin-orders-wrap" class="hidden overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-line text-[11px] uppercase tracking-wider text-slate-400">
-                <th class="py-2.5 px-3">Order ID</th>
-                <th class="py-2.5 px-3">Service</th>
-                <th class="py-2.5 px-3">Target</th>
-                <th class="py-2.5 px-3">Qty</th>
-                <th class="py-2.5 px-3">Charge (₹)</th>
-                <th class="py-2.5 px-3">Status</th>
-              </tr>
-            </thead>
-            <tbody id="admin-orders-tbody" class="divide-y divide-line/70 text-xs"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 3. Admin UTR Verification Queue -->
-      <div class="rounded-2xl bg-surface border border-line p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white">3. UTR Payment Verification</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Approve pending UTR submissions to add ₹ to the wallet or reject them.</p>
+            <label for="newServiceRate">Rate per 1000 (₹)</label>
+            <input type="number" id="newServiceRate" min="1" step="0.5" placeholder="120" required />
           </div>
-          <span id="admin-utr-pending-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-goldacc/15 text-amber-300 border border-goldacc/35">
-            0 Pending
-          </span>
-        </div>
-
-        <div id="admin-utr-empty" class="py-6 text-center text-xs text-slate-400">
-          No UTR submissions to review.
-        </div>
-
-        <div id="admin-utr-wrap" class="hidden overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-line text-[11px] uppercase tracking-wider text-slate-400">
-                <th class="py-2.5 px-3">Ref ID</th>
-                <th class="py-2.5 px-3">12-Digit UTR</th>
-                <th class="py-2.5 px-3">Amount (₹)</th>
-                <th class="py-2.5 px-3">Time</th>
-                <th class="py-2.5 px-3">Status</th>
-                <th class="py-2.5 px-3 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="admin-utr-tbody" class="divide-y divide-line/70 text-xs"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 4 & 5: Add New Service + SMM API Provider Settings -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Add New Service Form -->
-        <div class="rounded-2xl bg-surface border border-line p-4 sm:p-5">
-          <h3 class="text-sm sm:text-base font-extrabold text-white mb-1">4. Add New Service</h3>
-          <p class="text-xs text-slate-400 mb-3.5">Publish a new service under Instagram, Telegram, YouTube, or WhatsApp.</p>
-
-          <form id="admin-add-service-form" onsubmit="handleAdminAddService(event)" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="srv-new-cat" class="block text-xs font-bold text-slate-300 mb-1">Category</label>
-                <select id="srv-new-cat" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc">
-                  <option value="Instagram">Instagram</option>
-                  <option value="Telegram">Telegram</option>
-                  <option value="YouTube">YouTube</option>
-                  <option value="WhatsApp">WhatsApp</option>
-                </select>
-              </div>
-              <div>
-                <label for="srv-new-rate" class="block text-xs font-bold text-slate-300 mb-1">Rate per 1,000 (₹)</label>
-                <input type="number" id="srv-new-rate" required min="1" step="0.01" placeholder="e.g. 120" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-              </div>
-            </div>
-
-            <div>
-              <label for="srv-new-name" class="block text-xs font-bold text-slate-300 mb-1">Service Title</label>
-              <input type="text" id="srv-new-name" required placeholder="e.g. Instagram Reel Views [Ultra Fast]" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <label for="srv-new-min" class="block text-xs font-bold text-slate-300 mb-1">Min Qty</label>
-                <input type="number" id="srv-new-min" required min="1" value="50" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-              </div>
-              <div>
-                <label for="srv-new-max" class="block text-xs font-bold text-slate-300 mb-1">Max Qty</label>
-                <input type="number" id="srv-new-max" required min="10" value="100000" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-              </div>
-              <div>
-                <label for="srv-new-speed" class="block text-xs font-bold text-slate-300 mb-1">Speed</label>
-                <input type="text" id="srv-new-speed" value="10K/Hour" placeholder="e.g. 10K/Hour" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-              </div>
-            </div>
-
-            <div>
-              <label for="srv-new-desc" class="block text-xs font-bold text-slate-300 mb-1">Description</label>
-              <input type="text" id="srv-new-desc" placeholder="e.g. Instant start • Refill support • Public link required" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-line text-xs text-white focus:outline-none focus:border-violetacc" />
-            </div>
-
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-violetacc hover:bg-violet-500 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-plus"></i> Add Service
-            </button>
-          </form>
-        </div>
-
-        <!-- SMM API Provider URL & API Key Form -->
-        <div class="rounded-2xl bg-surface border border-line p-4 sm:p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <h3 class="text-sm sm:text-base font-extrabold text-white">5. SMM API Provider Configuration</h3>
-              <span id="api-badge-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-panel text-slate-400 border border-line">Not Saved</span>
-            </div>
-            <p class="text-xs text-slate-400 mb-3.5">Save your SMM API URL and API Key locally in browser storage.</p>
-
-            <form id="admin-api-form" onsubmit="handleSaveSmmApi(event)" class="space-y-3">
-              <div>
-                <label for="smm-api-url" class="block text-xs font-bold text-slate-300 mb-1">SMM API URL</label>
-                <input type="url" id="smm-api-url" placeholder="https://api.smmprovider.com/api/v2" class="w-full px-3.5 py-2.5 rounded-xl bg-panel border border-line text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emeraldacc" />
-              </div>
-
-              <div>
-                <label for="smm-api-key" class="block text-xs font-bold text-slate-300 mb-1">SMM API Key</label>
-                <input type="password" id="smm-api-key" placeholder="Enter SMM provider API key" class="w-full px-3.5 py-2.5 rounded-xl bg-panel border border-line text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emeraldacc" />
-              </div>
-
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emeraldacc/20 hover:bg-emeraldacc/30 border border-emeraldacc/45 text-emerald-200 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-floppy-disk"></i> Save API Credentials
-              </button>
-            </form>
+          <div style="grid-column: 1 / -1; margin-top: 6px;">
+            <button type="submit">Add Service</button>
           </div>
-
-          <p id="smm-api-saved-meta" class="text-[11px] text-slate-500">No SMM API URL or key saved yet.</p>
-        </div>
+        </form>
       </div>
     </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-line py-4 px-4 text-center text-xs text-slate-500">
-    Riyan SMM Panel • Instagram, Telegram, YouTube &amp; WhatsApp Growth Workspace
-  </footer>
+  </div>
 
   <script>
-    // Storage key and default UPI identity for Riyan SMM Panel
-    const PANEL_STORAGE_KEY = 'riyan_smm_panel_v3';
-    const PANEL_UPI_ID = 'riyansmm@upi';
+    const DB_KEY = "riyan_smm_panel_v1";
 
-    // Preloaded service catalog across Instagram, Telegram, YouTube, and WhatsApp
-    const DEFAULT_PANEL_SERVICES = [
-      {
-        id: 101,
-        category: 'Instagram',
-        name: 'Instagram Followers [High Quality • Non-Drop]',
-        rate: 149.00,
-        min: 50,
-        max: 50000,
-        speed: '5K/Day',
-        desc: 'Steady followers for public Instagram profiles with 30-day refill support.'
-      },
-      {
-        id: 102,
-        category: 'Instagram',
-        name: 'Instagram Followers [Indian Active • Fast]',
-        rate: 229.00,
-        min: 50,
-        max: 25000,
-        speed: '3K/Day',
-        desc: 'Targeted Indian profile followers. Keep target account public.'
-      },
-      {
-        id: 103,
-        category: 'Instagram',
-        name: 'Instagram Reels Views [Instant Start]',
-        rate: 19.00,
-        min: 100,
-        max: 1000000,
-        speed: '50K/Hour',
-        desc: 'High-speed views for public Instagram Reels links.'
-      },
-      {
-        id: 104,
-        category: 'Instagram',
-        name: 'Instagram Post & Reel Likes [Fast]',
-        rate: 29.00,
-        min: 50,
-        max: 100000,
-        speed: '15K/Hour',
-        desc: 'Fast likes for public Instagram posts and reels.'
-      },
-      {
-        id: 201,
-        category: 'Telegram',
-        name: 'Telegram Group / Channel Members [Non-Drop]',
-        rate: 189.00,
-        min: 50,
-        max: 50000,
-        speed: '3K/Day',
-        desc: 'Members for public Telegram groups and channels via @username or t.me link.'
-      },
-      {
-        id: 202,
-        category: 'Telegram',
-        name: 'Telegram Channel Post Views [Last 5 Posts]',
-        rate: 12.00,
-        min: 100,
-        max: 500000,
-        speed: '25K/Hour',
-        desc: 'Instant views on recent public Telegram channel posts.'
-      },
-      {
-        id: 203,
-        category: 'Telegram',
-        name: 'Telegram Post Reactions [🔥👍❤️]',
-        rate: 24.00,
-        min: 50,
-        max: 50000,
-        speed: '12K/Hour',
-        desc: 'Positive reactions delivered to public Telegram channel posts.'
-      },
-      {
-        id: 301,
-        category: 'YouTube',
-        name: 'YouTube Subscribers [Stable • Non-Drop]',
-        rate: 649.00,
-        min: 50,
-        max: 10000,
-        speed: '500/Day',
-        desc: 'Subscribers for public YouTube channels with visible subscriber counts.'
-      },
-      {
-        id: 302,
-        category: 'YouTube',
-        name: 'YouTube Video & Shorts Views [High Retention]',
-        rate: 89.00,
-        min: 100,
-        max: 500000,
-        speed: '10K/Day',
-        desc: 'Steady views for public YouTube videos and Shorts.'
-      },
-      {
-        id: 303,
-        category: 'YouTube',
-        name: 'YouTube Video Likes [Fast]',
-        rate: 59.00,
-        min: 50,
-        max: 50000,
-        speed: '5K/Day',
-        desc: 'Fast likes for public YouTube videos.'
-      },
-      {
-        id: 401,
-        category: 'WhatsApp',
-        name: 'WhatsApp Channel Followers [Global/Indian]',
-        rate: 249.00,
-        min: 50,
-        max: 25000,
-        speed: '2K/Day',
-        desc: 'Followers for public WhatsApp Channel links.'
-      },
-      {
-        id: 402,
-        category: 'WhatsApp',
-        name: 'WhatsApp Channel Post Views [Fast]',
-        rate: 39.00,
-        min: 100,
-        max: 200000,
-        speed: '10K/Hour',
-        desc: 'Post views for public WhatsApp channel updates.'
-      }
+    const defaultServices = [
+      { id: "srv-1", name: "Instagram Followers (Fast)", ratePer1k: 140 },
+      { id: "srv-2", name: "Instagram Likes (Real)", ratePer1k: 45 },
+      { id: "srv-3", name: "YouTube Views (Retention)", ratePer1k: 110 }
     ];
 
-    // Build initial state structure
-    function buildInitialPanelState() {
-      return {
-        walletBalance: 1000.00,
-        selectedCategory: 'All',
-        selectedServiceId: 101,
-        services: DEFAULT_PANEL_SERVICES.map(item => ({ ...item })),
+    function loadState() {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const initial = {
+        ownerCreds: null,
+        clients: [],
+        services: defaultServices,
+        deposits: [],
         orders: [],
-        utrSubmissions: [],
-        customQrDataUrl: '',
-        upiId: PANEL_UPI_ID,
-        apiSettings: {
-          url: '',
-          key: '',
-          updatedAt: ''
-        }
+        session: null
       };
+      localStorage.setItem(DB_KEY, JSON.stringify(initial));
+      return initial;
     }
 
-    let panelState = buildInitialPanelState();
+    let state = loadState();
 
-    // Load persisted state from localStorage safely
-    function loadPanelState() {
-      try {
-        const raw = localStorage.getItem(PANEL_STORAGE_KEY);
-        if (!raw) {
-          panelState = buildInitialPanelState();
-          savePanelState();
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        const fallback = buildInitialPanelState();
-        panelState = {
-          walletBalance: typeof parsed.walletBalance === 'number' && !Number.isNaN(parsed.walletBalance)
-            ? Number(parsed.walletBalance.toFixed(2))
-            : fallback.walletBalance,
-          selectedCategory: ['All', 'Instagram', 'Telegram', 'YouTube', 'WhatsApp'].includes(parsed.selectedCategory)
-            ? parsed.selectedCategory
-            : 'All',
-          selectedServiceId: typeof parsed.selectedServiceId === 'number' ? parsed.selectedServiceId : 101,
-          services: Array.isArray(parsed.services) && parsed.services.length > 0
-            ? parsed.services
-            : fallback.services,
-          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-          utrSubmissions: Array.isArray(parsed.utrSubmissions) ? parsed.utrSubmissions : [],
-          customQrDataUrl: typeof parsed.customQrDataUrl === 'string' ? parsed.customQrDataUrl : '',
-          upiId: typeof parsed.upiId === 'string' && parsed.upiId.trim() ? parsed.upiId.trim() : PANEL_UPI_ID,
-          apiSettings: {
-            url: parsed.apiSettings?.url || '',
-            key: parsed.apiSettings?.key || '',
-            updatedAt: parsed.apiSettings?.updatedAt || ''
-          }
-        };
-      } catch (err) {
-        console.error('Failed to load panel state:', err);
-        panelState = buildInitialPanelState();
-      }
+    function saveState() {
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
     }
 
-    // Persist state to localStorage
-    function savePanelState() {
-      try {
-        localStorage.setItem(PANEL_STORAGE_KEY, JSON.stringify(panelState));
-      } catch (err) {
-        console.error('Failed to save panel state:', err);
-        showToast('Unable to save changes to browser storage.', 'error');
-      }
+    function showAlert(text, type = "ok") {
+      const el = document.getElementById("alertBox");
+      el.textContent = text;
+      el.className = `msg show ${type}`;
+      setTimeout(() => { el.className = "msg"; }, 4000);
     }
 
-    // Format number into Indian Rupees
-    function formatRupees(value) {
-      const amount = Number(value) || 0;
-      return `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    function getCurrentClient() {
+      if (!state.session || state.session.role !== "client") return null;
+      return state.clients.find(c => c.email === state.session.email) || null;
     }
 
-    // Escape HTML to prevent injection in rendered strings
-    function escapeText(input) {
-      return String(input ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // Toast notification helper
-    function showToast(message, variant = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-
-      const palette = {
-        success: 'bg-emerald-950/95 border-emeraldacc/50 text-emerald-200',
-        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
-        info: 'bg-violet-950/95 border-violetacc/50 text-violet-200'
-      };
-      const iconMap = {
-        success: 'fa-circle-check text-emeraldacc',
-        error: 'fa-circle-exclamation text-rose-400',
-        info: 'fa-circle-info text-violet-400'
-      };
-
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-bold transition-all duration-300 ${palette[variant] || palette.info}`;
-      el.innerHTML = `<i class="fa-solid ${iconMap[variant] || iconMap.info} text-sm shrink-0"></i><span>${escapeText(message)}</span>`;
-      container.appendChild(el);
-
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-6px)';
-        setTimeout(() => el.remove(), 250);
-      }, 3000);
-    }
-
-    // Generate clean scannable UPI QR SVG
-    function buildUpiQrSvg(upiId = PANEL_UPI_ID, payee = 'Riyan SMM Panel') {
-      const cleanUpi = String(upiId || PANEL_UPI_ID).trim();
-      const cleanPayee = String(payee || 'Riyan SMM Panel').trim();
-      const upiUri = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent(cleanPayee)}&cu=INR`;
-
-      const gridSize = 25;
-      const matrix = Array.from({ length: gridSize }, () => Array(gridSize).fill(0));
-
-      const stampFinder = (rStart, cStart) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = rStart + r;
-            const cc = cStart + c;
-            if (rr < 0 || rr >= gridSize || cc < 0 || cc >= gridSize) continue;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            matrix[rr][cc] = (border || core) ? 1 : 0;
-          }
-        }
-      };
-
-      stampFinder(0, 0);
-      stampFinder(0, gridSize - 7);
-      stampFinder(gridSize - 7, 0);
-
-      for (let r = -2; r <= 2; r++) {
-        for (let c = -2; c <= 2; c++) {
-          const rr = 18 + r;
-          const cc = 18 + c;
-          const outer = Math.abs(r) === 2 || Math.abs(c) === 2;
-          const center = r === 0 && c === 0;
-          matrix[rr][cc] = (outer || center) ? 1 : 0;
-        }
-      }
-
-      for (let i = 8; i < gridSize - 8; i++) {
-        matrix[6][i] = i % 2 === 0 ? 1 : 0;
-        matrix[i][6] = i % 2 === 0 ? 1 : 0;
-      }
-
-      let hash = 2166136261;
-      for (let i = 0; i < upiUri.length; i++) {
-        hash ^= upiUri.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      const isFixedCell = (r, c) => {
-        if (r <= 8 && c <= 8) return true;
-        if (r <= 8 && c >= gridSize - 8) return true;
-        if (r >= gridSize - 8 && c <= 8) return true;
-        if (r === 6 || c === 6) return true;
-        if (r >= 16 && r <= 20 && c >= 16 && c <= 20) return true;
-        return false;
-      };
-
-      let bitPos = 0;
-      for (let r = 0; r < gridSize; r++) {
-        for (let c = 0; c < gridSize; c++) {
-          if (isFixedCell(r, c)) continue;
-          const bit = ((hash >>> (bitPos % 24)) ^ (r * 11 + c * 5 + bitPos)) & 1;
-          matrix[r][c] = (bit ^ ((r + c) % 2 === 0 ? 1 : 0)) === 1 ? 1 : 0;
-          bitPos++;
-        }
-      }
-
-      let blocks = '';
-      for (let r = 0; r < gridSize; r++) {
-        for (let c = 0; c < gridSize; c++) {
-          if (matrix[r][c] === 1) {
-            blocks += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" />`;
-          }
-        }
-      }
-
-      return `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${gridSize + 4} ${gridSize + 4}" class="w-full h-full text-slate-950" shape-rendering="crispEdges" role="img" aria-label="Riyan SMM Panel UPI QR Code">
-          <rect width="${gridSize + 4}" height="${gridSize + 4}" fill="#ffffff" />
-          <g fill="currentColor">${blocks}</g>
-          <rect x="11.5" y="11.5" width="6" height="6" rx="1.2" fill="#ffffff" stroke="#10b981" stroke-width="0.65" />
-          <text x="14.5" y="15.8" text-anchor="middle" font-size="3.5" font-weight="900" fill="#7c3aed" font-family="Inter, sans-serif">R</text>
-        </svg>
-      `.trim();
-    }
-
-    // Refresh wallet pills, KPIs, and live order charge
-    function refreshSummaryAndWallet() {
-      const formattedBal = formatRupees(panelState.walletBalance);
-      const headerBal = document.getElementById('header-wallet-balance');
-      const kpiBal = document.getElementById('kpi-wallet-balance');
-      if (headerBal) headerBal.textContent = formattedBal;
-      if (kpiBal) kpiBal.textContent = formattedBal;
-
-      const totalOrders = panelState.orders.length;
-      const activeSpend = panelState.orders
-        .filter(o => o.status !== 'Cancelled')
-        .reduce((sum, o) => sum + (Number(o.charge) || 0), 0);
-
-      document.getElementById('kpi-total-orders').textContent = String(totalOrders);
-      document.getElementById('kpi-active-spend').textContent = formatRupees(activeSpend);
-      document.getElementById('kpi-total-services').textContent = String(panelState.services.length);
-
-      recalculateOrderCharge();
-    }
-
-    // Instant Owner Free Balance button handler
-    function creditOwnerFreeBalance(amount, label = 'Owner Free Balance') {
-      const addVal = Number(amount) || 0;
-      if (addVal <= 0) return;
-      panelState.walletBalance = Number((panelState.walletBalance + addVal).toFixed(2));
-      savePanelState();
-      refreshSummaryAndWallet();
-      showToast(`${formatRupees(addVal)} added (${label}).`, 'success');
-    }
-
-    // Category filter pill selection
-    function setCategoryFilter(category) {
-      panelState.selectedCategory = category;
-
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-cat') === category;
-        btn.className = isCurrent
-          ? 'cat-pill px-3.5 py-2 rounded-xl border border-violetacc bg-violetacc/25 text-white text-xs font-bold transition flex items-center gap-1.5'
-          : 'cat-pill px-3.5 py-2 rounded-xl border border-line bg-surface text-slate-300 hover:border-slate-500 text-xs font-bold transition flex items-center gap-1.5';
+    function renderServices() {
+      const sel = document.getElementById("serviceSelect");
+      sel.innerHTML = "";
+      state.services.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.name} — ₹${s.ratePer1k} / 1k`;
+        sel.appendChild(opt);
       });
-
-      const matches = category === 'All'
-        ? panelState.services
-        : panelState.services.filter(s => s.category === category);
-
-      document.getElementById('filtered-service-count').textContent =
-        `${matches.length} service${matches.length === 1 ? '' : 's'}`;
-
-      const selectEl = document.getElementById('order-service-select');
-      selectEl.innerHTML = '';
-
-      if (matches.length === 0) {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'No services available in this category';
-        selectEl.appendChild(opt);
-        renderServiceCatalogCards();
-        savePanelState();
-        return;
-      }
-
-      const existsInFilter = matches.some(s => Number(s.id) === Number(panelState.selectedServiceId));
-      if (!existsInFilter) {
-        panelState.selectedServiceId = matches[0].id;
-      }
-
-      matches.forEach(srv => {
-        const opt = document.createElement('option');
-        opt.value = String(srv.id);
-        opt.textContent = `#${srv.id} | [${srv.category}] ${srv.name} — ${formatRupees(srv.rate)}/1K (${srv.min}–${srv.max})`;
-        if (Number(srv.id) === Number(panelState.selectedServiceId)) {
-          opt.selected = true;
-        }
-        selectEl.appendChild(opt);
-      });
-
-      onOrderServiceSelect();
-      renderServiceCatalogCards();
-      savePanelState();
+      updateOrderPreview();
     }
 
-    // Update active service specification box when dropdown changes
-    function onOrderServiceSelect() {
-      const srvId = Number(document.getElementById('order-service-select').value);
-      const srv = panelState.services.find(s => Number(s.id) === srvId);
-      if (!srv) return;
-
-      panelState.selectedServiceId = srv.id;
-
-      document.getElementById('detail-srv-id').textContent = `#${srv.id}`;
-      document.getElementById('detail-srv-cat').textContent = srv.category;
-      document.getElementById('detail-srv-rate').textContent = `${formatRupees(srv.rate)} / 1,000`;
-      document.getElementById('detail-srv-name').textContent = srv.name;
-      document.getElementById('detail-srv-desc').textContent = srv.desc || 'Fast social media delivery service.';
-      document.getElementById('detail-srv-min').textContent = Number(srv.min).toLocaleString('en-IN');
-      document.getElementById('detail-srv-max').textContent = Number(srv.max).toLocaleString('en-IN');
-      document.getElementById('detail-srv-speed').textContent = srv.speed || 'Fast';
-
-      const qtyInput = document.getElementById('order-quantity-input');
-      qtyInput.min = String(srv.min);
-      qtyInput.max = String(srv.max);
-      document.getElementById('order-range-note').textContent =
-        `Allowed range: Min ${Number(srv.min).toLocaleString('en-IN')} — Max ${Number(srv.max).toLocaleString('en-IN')} • Speed: ${srv.speed || 'Fast'}`;
-
-      recalculateOrderCharge();
-      renderServiceCatalogCards();
-      savePanelState();
+    function updateOrderPreview() {
+      const srv = state.services.find(s => s.id === document.getElementById("serviceSelect").value) || state.services[0];
+      const qty = Math.max(0, Number(document.getElementById("orderQty").value) || 0);
+      const total = srv ? (qty / 1000) * srv.ratePer1k : 0;
+      document.getElementById("orderTotalPreview").textContent = `₹${total.toFixed(2)}`;
     }
 
-    // Render clickable catalog cards filtered by selected category & search query
-    function renderServiceCatalogCards() {
-      const grid = document.getElementById('service-catalog-grid');
-      if (!grid) return;
+    function renderClientTables() {
+      const client = getCurrentClient();
+      if (!client) return;
 
-      const searchTerm = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
-      const byCategory = panelState.selectedCategory === 'All'
-        ? panelState.services
-        : panelState.services.filter(s => s.category === panelState.selectedCategory);
+      document.getElementById("balanceDisplay").textContent = `₹${Number(client.balance || 0).toFixed(2)}`;
+      document.getElementById("userBadge").textContent = `Client: ${client.email}`;
 
-      const finalList = searchTerm
-        ? byCategory.filter(s =>
-            s.name.toLowerCase().includes(searchTerm) ||
-            s.category.toLowerCase().includes(searchTerm) ||
-            String(s.id).includes(searchTerm) ||
-            (s.desc || '').toLowerCase().includes(searchTerm)
-          )
-        : byCategory;
+      const ordersBody = document.getElementById("clientOrdersBody");
+      const myOrders = state.orders.filter(o => o.email === client.email);
+      ordersBody.innerHTML = myOrders.length
+        ? myOrders.map(o => `
+            <tr>
+              <td>${o.id}</td>
+              <td>${o.serviceName}</td>
+              <td>${o.link}</td>
+              <td>${o.qty}</td>
+              <td>₹${Number(o.charge).toFixed(2)}</td>
+              <td>${o.status}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted)">No orders yet.</td></tr>`;
 
-      if (finalList.length === 0) {
-        grid.innerHTML = `<p class="text-xs text-slate-500 col-span-2 py-4 text-center">No matching services found.</p>`;
-        return;
-      }
-
-      grid.innerHTML = finalList.map(srv => {
-        const selected = Number(srv.id) === Number(panelState.selectedServiceId);
-        return `
-          <button
-            type="button"
-            onclick="selectServiceFromCard(${srv.id})"
-            class="text-left rounded-xl p-3 border transition ${selected ? 'bg-violetacc/20 border-violetacc' : 'bg-surface hover:bg-panel border-line'}"
-          >
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-panel text-violet-300 border border-line">${escapeText(srv.category)}</span>
-              <span class="text-xs font-black text-emerald-400">${formatRupees(srv.rate)}/1K</span>
-            </div>
-            <div class="text-xs font-extrabold text-white line-clamp-1">${escapeText(srv.name)}</div>
-            <div class="text-[10px] text-slate-400 mt-1 flex items-center justify-between">
-              <span>Min ${Number(srv.min).toLocaleString('en-IN')} • Max ${Number(srv.max).toLocaleString('en-IN')}</span>
-              <span class="text-emerald-300 font-semibold">${escapeText(srv.speed || 'Fast')}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
+      const depBody = document.getElementById("clientDepositsBody");
+      const myDeps = state.deposits.filter(d => d.email === client.email);
+      depBody.innerHTML = myDeps.length
+        ? myDeps.map(d => `
+            <tr>
+              <td>${d.id}</td>
+              <td>₹${Number(d.amount).toFixed(2)}</td>
+              <td>${d.ref}</td>
+              <td>${d.status}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="4" style="color:var(--muted)">No deposits yet.</td></tr>`;
     }
 
-    // Select a service card and focus the link field
-    function selectServiceFromCard(serviceId) {
-      const srv = panelState.services.find(s => Number(s.id) === Number(serviceId));
-      if (!srv) return;
-      panelState.selectedServiceId = srv.id;
+    function renderOwnerTables() {
+      if (!state.session || state.session.role !== "owner") return;
 
-      if (panelState.selectedCategory !== 'All' && panelState.selectedCategory !== srv.category) {
-        setCategoryFilter('All');
-      } else {
-        document.getElementById('order-service-select').value = String(srv.id);
-        onOrderServiceSelect();
-      }
+      const depBody = document.getElementById("ownerDepositsBody");
+      depBody.innerHTML = state.deposits.length
+        ? state.deposits.map(d => `
+            <tr>
+              <td>${d.email}</td>
+              <td>₹${Number(d.amount).toFixed(2)}</td>
+              <td>${d.ref}</td>
+              <td>${d.status}</td>
+              <td>
+                ${d.status === "Pending"
+                  ? `<button type="button" class="success" onclick="approveDeposit('${d.id}')">Approve</button>`
+                  : `<span>Done</span>`}
+              </td>
+            </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted)">No deposit requests.</td></tr>`;
 
-      const linkEl = document.getElementById('order-target-link');
-      if (linkEl) linkEl.focus();
-    }
-
-    // Apply quantity preset button (100, 500, 1000, 5000, 10000)
-    function applyQuantityPreset(qty) {
-      const qtyInput = document.getElementById('order-quantity-input');
-      if (qtyInput) {
-        qtyInput.value = String(qty);
-        recalculateOrderCharge();
-      }
-    }
-
-    // Live order total calculation
-    function recalculateOrderCharge() {
-      const srvId = Number(document.getElementById('order-service-select')?.value || panelState.selectedServiceId);
-      const srv = panelState.services.find(s => Number(s.id) === srvId);
-      const qty = Number(document.getElementById('order-quantity-input')?.value) || 0;
-      const chargeEl = document.getElementById('order-live-charge');
-      const warnEl = document.getElementById('order-insufficient-msg');
-
-      if (!srv || qty <= 0) {
-        if (chargeEl) chargeEl.textContent = '₹0.00';
-        if (warnEl) warnEl.classList.add('hidden');
-        return 0;
-      }
-
-      const total = Number(((qty / 1000) * Number(srv.rate)).toFixed(2));
-      if (chargeEl) chargeEl.textContent = formatRupees(total);
-      if (warnEl) warnEl.classList.toggle('hidden', total <= panelState.walletBalance);
-      return total;
-    }
-
-    // Handle order submission
-    function handleOrderSubmit(event) {
-      event.preventDefault();
-      const srvId = Number(document.getElementById('order-service-select').value);
-      const srv = panelState.services.find(s => Number(s.id) === srvId);
-      const targetLink = document.getElementById('order-target-link').value.trim();
-      const qty = Number(document.getElementById('order-quantity-input').value);
-
-      if (!srv) {
-        showToast('Please select a valid service.', 'error');
-        return;
-      }
-      if (!targetLink) {
-        showToast('Please enter a target link or @username.', 'error');
-        return;
-      }
-      if (!Number.isInteger(qty) || qty < srv.min || qty > srv.max) {
-        showToast(`Quantity must be between ${srv.min} and ${srv.max}.`, 'error');
-        return;
-      }
-
-      const charge = Number(((qty / 1000) * Number(srv.rate)).toFixed(2));
-      if (charge > panelState.walletBalance) {
-        showToast('Insufficient wallet balance for this order.', 'error');
-        return;
-      }
-
-      panelState.walletBalance = Number((panelState.walletBalance - charge).toFixed(2));
-
-      const order = {
-        id: Math.floor(10000 + Math.random() * 90000),
-        serviceId: srv.id,
-        category: srv.category,
-        serviceName: srv.name,
-        target: targetLink,
-        quantity: qty,
-        charge: charge,
-        status: 'Pending',
-        createdAt: new Date().toLocaleString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          hour: '2-digit',
-          minute: '2-digit'
-        })
-      };
-
-      panelState.orders.unshift(order);
-      savePanelState();
-      refreshSummaryAndWallet();
-      renderOrdersSection();
-      renderAdminPanel();
-
-      document.getElementById('order-target-link').value = '';
-      document.getElementById('order-quantity-input').value = '';
-      recalculateOrderCharge();
-
-      showToast(`Order #${order.id} placed (${formatRupees(charge)} deducted).`, 'success');
-    }
-
-    // Status badge styling
-    function statusBadgeClasses(status) {
-      switch (status) {
-        case 'Completed':
-          return 'bg-emeraldacc/15 text-emerald-300 border-emeraldacc/35';
-        case 'Processing':
-          return 'bg-sky-500/15 text-sky-300 border-sky-500/35';
-        case 'Cancelled':
-          return 'bg-rose-500/15 text-rose-300 border-rose-500/35';
-        case 'Pending':
-        default:
-          return 'bg-goldacc/15 text-amber-300 border-goldacc/35';
-      }
-    }
-
-    // Render Orders section (mobile cards + desktop table)
-    function renderOrdersSection() {
-      const statusFilter = document.getElementById('orders-status-filter')?.value || 'ALL';
-      const emptyBox = document.getElementById('orders-empty-box');
-      const mobileCards = document.getElementById('orders-mobile-cards');
-      const desktopWrap = document.getElementById('orders-desktop-wrap');
-      const desktopTbody = document.getElementById('orders-desktop-tbody');
-
-      const filteredOrders = statusFilter === 'ALL'
-        ? panelState.orders
-        : panelState.orders.filter(o => o.status === statusFilter);
-
-      if (filteredOrders.length === 0) {
-        emptyBox.classList.remove('hidden');
-        mobileCards.innerHTML = '';
-        desktopWrap.classList.add('hidden');
-        desktopTbody.innerHTML = '';
-        return;
-      }
-
-      emptyBox.classList.add('hidden');
-      desktopWrap.classList.remove('hidden');
-
-      mobileCards.innerHTML = filteredOrders.map(o => `
-        <div class="rounded-xl bg-surface border border-line p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-xs text-violet-300">#${o.id}</span>
-            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${statusBadgeClasses(o.status)}">${escapeText(o.status)}</span>
-          </div>
-          <div class="text-xs font-extrabold text-white">${escapeText(o.serviceName)}</div>
-          <div class="text-[11px] text-slate-300 break-all"><span class="text-slate-500">Target:</span> ${escapeText(o.target)}</div>
-          <div class="flex items-center justify-between pt-1.5 border-t border-line text-xs">
-            <span class="text-slate-400">Qty: <strong class="text-white">${Number(o.quantity).toLocaleString('en-IN')}</strong></span>
-            <span class="font-black text-emerald-400">${formatRupees(o.charge)}</span>
-          </div>
-        </div>
-      `).join('');
-
-      desktopTbody.innerHTML = filteredOrders.map(o => `
-        <tr class="hover:bg-surface/60 transition">
-          <td class="py-3 px-3 font-mono font-bold text-violet-300 whitespace-nowrap">#${o.id}</td>
-          <td class="py-3 px-3 font-bold text-white max-w-[270px]">${escapeText(o.serviceName)}</td>
-          <td class="py-3 px-3 text-slate-300 max-w-[210px] truncate" title="${escapeText(o.target)}">${escapeText(o.target)}</td>
-          <td class="py-3 px-3 font-bold text-white whitespace-nowrap">${Number(o.quantity).toLocaleString('en-IN')}</td>
-          <td class="py-3 px-3 font-black text-emerald-400 whitespace-nowrap">${formatRupees(o.charge)}</td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${statusBadgeClasses(o.status)}">${escapeText(o.status)}</span>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    // Render QR Code box and custom QR controls
-    function renderQrBox() {
-      const box = document.getElementById('qr-preview-box');
-      const pill = document.getElementById('qr-mode-pill');
-      const restoreBtn = document.getElementById('restore-default-qr-btn');
-      const upiLabel = document.getElementById('display-upi-id');
-
-      if (upiLabel) upiLabel.textContent = panelState.upiId || PANEL_UPI_ID;
-      if (!box) return;
-
-      if (panelState.customQrDataUrl) {
-        box.innerHTML = `<img src="${panelState.customQrDataUrl}" alt="Custom UPI QR Code" class="w-full h-full object-contain rounded-xl" />`;
-        if (pill) {
-          pill.textContent = 'Custom QR';
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-violetacc/20 text-violet-200 border border-violetacc/40';
-        }
-        if (restoreBtn) restoreBtn.classList.remove('hidden');
-      } else {
-        box.innerHTML = buildUpiQrSvg(panelState.upiId || PANEL_UPI_ID, 'Riyan SMM Panel');
-        if (pill) {
-          pill.textContent = 'Standard QR';
-          pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emeraldacc/15 text-emerald-300 border border-emeraldacc/35';
-        }
-        if (restoreBtn) restoreBtn.classList.add('hidden');
-      }
-    }
-
-    // Handle custom QR image upload saved in localStorage
-    function handleQrImageUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const validTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
-      if (!validTypes.includes(file.type)) {
-        showToast('Please select a PNG, JPG, WEBP, or SVG image.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('QR image must be 2 MB or smaller.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        panelState.customQrDataUrl = String(reader.result || '');
-        savePanelState();
-        renderQrBox();
-        showToast('Custom QR image saved.', 'success');
-      };
-      reader.onerror = () => {
-        showToast('Failed to load the selected image.', 'error');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    // Restore built-in UPI QR code
-    function restoreDefaultQrCode() {
-      panelState.customQrDataUrl = '';
-      savePanelState();
-      renderQrBox();
-      showToast('Restored default UPI QR code.', 'info');
-    }
-
-    // Open QR preview modal
-    function openQrPreviewModal() {
-      const modal = document.getElementById('qr-preview-modal');
-      const stage = document.getElementById('qr-modal-stage');
-      const subtitle = document.getElementById('qr-modal-subtitle');
-      if (!modal || !stage) return;
-
-      if (panelState.customQrDataUrl) {
-        stage.innerHTML = `<img src="${panelState.customQrDataUrl}" alt="Custom UPI QR Code" class="w-60 h-60 object-contain rounded-xl" />`;
-        if (subtitle) subtitle.textContent = 'Custom QR Code • Scan with any UPI app';
-      } else {
-        stage.innerHTML = `<div class="w-60 h-60">${buildUpiQrSvg(panelState.upiId || PANEL_UPI_ID, 'Riyan SMM Panel')}</div>`;
-        if (subtitle) subtitle.textContent = `UPI ID: ${panelState.upiId || PANEL_UPI_ID}`;
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    // Close QR preview modal
-    function closeQrPreviewModal(event) {
-      if (event && event.target !== event.currentTarget) return;
-      const modal = document.getElementById('qr-preview-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Download active QR code
-    function downloadCurrentQrCode() {
-      try {
-        if (panelState.customQrDataUrl) {
-          const link = document.createElement('a');
-          link.href = panelState.customQrDataUrl;
-          link.download = 'riyan-smm-custom-qr.png';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          showToast('Downloading custom QR code...', 'success');
-          return;
-        }
-
-        const svgMarkup = buildUpiQrSvg(panelState.upiId || PANEL_UPI_ID, 'Riyan SMM Panel');
-        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = 'riyan-smm-upi-qr.svg';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-        showToast('Downloading UPI QR code...', 'success');
-      } catch (err) {
-        console.error('QR download error:', err);
-        showToast('Could not download QR code.', 'error');
-      }
-    }
-
-    // Copy UPI ID
-    function copyUpiAddress() {
-      const addr = panelState.upiId || PANEL_UPI_ID;
-      try {
-        const temp = document.createElement('input');
-        temp.value = addr;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
-        showToast(`Copied UPI ID: ${addr}`, 'info');
-      } catch (_) {
-        showToast(`UPI ID: ${addr}`, 'info');
-      }
-    }
-
-    // Set preset fund amount
-    function setFundPreset(amount) {
-      const field = document.getElementById('fund-amount-field');
-      if (field) field.value = String(amount);
-    }
-
-    // Handle Add Funds & UTR submission
-    function handleAddFundsSubmit(event) {
-      event.preventDefault();
-      const amount = Number(document.getElementById('fund-amount-field').value);
-      const utrRaw = document.getElementById('fund-utr-field').value.trim();
-
-      if (!Number.isFinite(amount) || amount < 10) {
-        showToast('Minimum amount is ₹10.', 'error');
-        return;
-      }
-
-      if (utrRaw) {
-        const digits = utrRaw.replace(/\D/g, '');
-        if (digits.length !== 12) {
-          showToast('Enter a valid 12-digit UTR number.', 'error');
-          return;
-        }
-        if (panelState.utrSubmissions.some(item => item.utr === digits)) {
-          showToast(`UTR ${digits} is already listed.`, 'error');
-          return;
-        }
-
-        const entry = {
-          id: Math.floor(10000 + Math.random() * 90000),
-          utr: digits,
-          amount: Number(amount.toFixed(2)),
-          status: 'Pending',
-          createdAt: new Date().toLocaleString('en-IN', {
-            day: '2-digit',
-            month: 'short',
-            hour: '2-digit',
-            minute: '2-digit'
-          })
-        };
-
-        panelState.utrSubmissions.unshift(entry);
-        savePanelState();
-        renderUtrSubmissions();
-        renderAdminPanel();
-        document.getElementById('fund-utr-field').value = '';
-        showToast(`UTR ${digits} submitted (${formatRupees(amount)}).`, 'info');
-        return;
-      }
-
-      panelState.walletBalance = Number((panelState.walletBalance + amount).toFixed(2));
-      savePanelState();
-      refreshSummaryAndWallet();
-      showToast(`${formatRupees(amount)} added to wallet balance.`, 'success');
-    }
-
-    // Render UTR submissions list in Add Funds card
-    function renderUtrSubmissions() {
-      const listEl = document.getElementById('utr-submissions-list');
-      const badgeEl = document.getElementById('utr-submissions-badge');
-      if (!listEl || !badgeEl) return;
-
-      const count = panelState.utrSubmissions.length;
-      badgeEl.textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
-
-      if (count === 0) {
-        listEl.innerHTML = `<p class="text-[11px] text-slate-500">No UTR submissions yet.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = panelState.utrSubmissions.slice(0, 6).map(item => {
-        const badgeCls = item.status === 'Approved'
-          ? 'bg-emeraldacc/15 text-emerald-300 border-emeraldacc/35'
-          : item.status === 'Rejected'
-            ? 'bg-rose-500/15 text-rose-300 border-rose-500/35'
-            : 'bg-goldacc/15 text-amber-300 border-goldacc/35';
-
-        return `
-          <div class="rounded-xl bg-surface border border-line px-3 py-2 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-mono text-xs font-bold text-white truncate">UTR: ${escapeText(item.utr)}</div>
-              <div class="text-[10px] text-slate-400">${formatRupees(item.amount)} • ${escapeText(item.createdAt)}</div>
-            </div>
-            <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold whitespace-nowrap ${badgeCls}">${escapeText(item.status)}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Render Admin Control Panel tables
-    function renderAdminPanel() {
-      const emptyOrders = document.getElementById('admin-orders-empty');
-      const wrapOrders = document.getElementById('admin-orders-wrap');
-      const tbodyOrders = document.getElementById('admin-orders-tbody');
-
-      if (panelState.orders.length === 0) {
-        emptyOrders.classList.remove('hidden');
-        wrapOrders.classList.add('hidden');
-        tbodyOrders.innerHTML = '';
-      } else {
-        emptyOrders.classList.add('hidden');
-        wrapOrders.classList.remove('hidden');
-        const statuses = ['Pending', 'Processing', 'Completed', 'Cancelled'];
-        tbodyOrders.innerHTML = panelState.orders.map(order => {
-          const opts = statuses.map(st =>
-            `<option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>`
-          ).join('');
-          return `
-            <tr class="hover:bg-panel/60 transition">
-              <td class="py-2.5 px-3 font-mono font-bold text-violet-300 whitespace-nowrap">#${order.id}</td>
-              <td class="py-2.5 px-3 font-bold text-white max-w-[250px] truncate">${escapeText(order.serviceName)}</td>
-              <td class="py-2.5 px-3 text-slate-300 max-w-[180px] truncate">${escapeText(order.target)}</td>
-              <td class="py-2.5 px-3 text-white whitespace-nowrap">${Number(order.quantity).toLocaleString('en-IN')}</td>
-              <td class="py-2.5 px-3 font-bold text-emerald-400 whitespace-nowrap">${formatRupees(order.charge)}</td>
-              <td class="py-2.5 px-3 whitespace-nowrap">
-                <select onchange="handleAdminOrderStatusChange(${order.id}, this.value)" class="px-2.5 py-1.5 rounded-lg bg-panel border border-line text-xs font-bold text-white focus:outline-none focus:border-goldacc">
-                  ${opts}
+      const ordBody = document.getElementById("ownerOrdersBody");
+      ordBody.innerHTML = state.orders.length
+        ? state.orders.map(o => `
+            <tr>
+              <td>${o.id}</td>
+              <td>${o.email}</td>
+              <td>${o.serviceName}</td>
+              <td>${o.qty}</td>
+              <td>₹${Number(o.charge).toFixed(2)}</td>
+              <td>${o.status}</td>
+              <td>
+                <select onchange="updateOrderStatus('${o.id}', this.value)">
+                  <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="In Progress" ${o.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                  <option value="Completed" ${o.status === "Completed" ? "selected" : ""}>Completed</option>
                 </select>
               </td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      const pendingCount = panelState.utrSubmissions.filter(u => u.status === 'Pending').length;
-      const pendingBadge = document.getElementById('admin-utr-pending-count');
-      const utrEmpty = document.getElementById('admin-utr-empty');
-      const utrWrap = document.getElementById('admin-utr-wrap');
-      const utrTbody = document.getElementById('admin-utr-tbody');
-
-      if (pendingBadge) pendingBadge.textContent = `${pendingCount} Pending`;
-
-      if (panelState.utrSubmissions.length === 0) {
-        utrEmpty.classList.remove('hidden');
-        utrWrap.classList.add('hidden');
-        utrTbody.innerHTML = '';
-      } else {
-        utrEmpty.classList.add('hidden');
-        utrWrap.classList.remove('hidden');
-        utrTbody.innerHTML = panelState.utrSubmissions.map(u => {
-          const canAct = u.status === 'Pending';
-          return `
-            <tr class="hover:bg-panel/60 transition">
-              <td class="py-2.5 px-3 font-mono font-bold text-violet-300 whitespace-nowrap">#UTR-${u.id}</td>
-              <td class="py-2.5 px-3 font-mono font-bold text-white whitespace-nowrap">${escapeText(u.utr)}</td>
-              <td class="py-2.5 px-3 font-bold text-emerald-400 whitespace-nowrap">${formatRupees(u.amount)}</td>
-              <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">${escapeText(u.createdAt)}</td>
-              <td class="py-2.5 px-3 whitespace-nowrap">
-                <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${statusBadgeClasses(u.status === 'Approved' ? 'Completed' : u.status === 'Rejected' ? 'Cancelled' : 'Pending')}">${escapeText(u.status)}</span>
-              </td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1.5">
-                <button type="button" ${!canAct ? 'disabled' : ''} onclick="handleAdminVerifyUtr(${u.id}, 'Approved')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${canAct ? 'bg-emeraldacc hover:bg-emerald-400 text-slate-950' : 'bg-panel text-slate-500 cursor-not-allowed'}">
-                  Approve
-                </button>
-                <button type="button" ${!canAct ? 'disabled' : ''} onclick="handleAdminVerifyUtr(${u.id}, 'Rejected')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${canAct ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-panel text-slate-500 cursor-not-allowed'}">
-                  Reject
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
+            </tr>`).join("")
+        : `<tr><td colspan="7" style="color:var(--muted)">No orders placed yet.</td></tr>`;
     }
 
-    // Admin instant balance credit
-    function handleAdminCreditBalance(event) {
-      event.preventDefault();
-      const targetNote = (document.getElementById('admin-credit-target').value || 'Owner Wallet').trim();
-      const amount = Number(document.getElementById('admin-credit-amount').value);
+    window.approveDeposit = function(depId) {
+      if (!state.session || state.session.role !== "owner") return;
+      const dep = state.deposits.find(d => d.id === depId);
+      if (!dep || dep.status !== "Pending") return;
+      const client = state.clients.find(c => c.email === dep.email);
+      if (client) {
+        client.balance = Number(client.balance || 0) + Number(dep.amount);
+      }
+      dep.status = "Approved";
+      saveState();
+      renderOwnerTables();
+      showAlert(`Approved ₹${dep.amount} deposit for ${dep.email}.`);
+    };
 
-      if (!Number.isFinite(amount) || amount <= 0) {
-        showToast('Enter a valid positive amount.', 'error');
+    window.updateOrderStatus = function(orderId, newStatus) {
+      if (!state.session || state.session.role !== "owner") return;
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = newStatus;
+      saveState();
+      renderOwnerTables();
+      showAlert(`Order ${orderId} updated to ${newStatus}.`);
+    };
+
+    function syncUI() {
+      const authSec = document.getElementById("authSection");
+      const ownerGate = document.getElementById("ownerGateSection");
+      const clientDash = document.getElementById("clientDashboard");
+      const ownerDash = document.getElementById("ownerDashboard");
+      const loggedBar = document.getElementById("loggedInBar");
+
+      authSec.classList.add("hidden");
+      ownerGate.classList.add("hidden");
+      clientDash.classList.add("hidden");
+      ownerDash.classList.add("hidden");
+      loggedBar.classList.add("hidden");
+
+      if (state.session && state.session.role === "owner") {
+        ownerDash.classList.remove("hidden");
+        loggedBar.classList.remove("hidden");
+        document.getElementById("userBadge").textContent = `Owner: ${state.session.email}`;
+        document.getElementById("balanceDisplay").textContent = "ADMIN";
+        document.getElementById("statusSubtext").textContent = "Owner Control Panel Active";
+        renderOwnerTables();
         return;
       }
 
-      panelState.walletBalance = Number((panelState.walletBalance + amount).toFixed(2));
-      savePanelState();
-      refreshSummaryAndWallet();
-      document.getElementById('admin-credit-target').value = '';
-      showToast(`Credited ${formatRupees(amount)} to ${targetNote}.`, 'success');
-    }
-
-    // Admin order status change with automatic refund on Cancelled
-    function handleAdminOrderStatusChange(orderId, newStatus) {
-      const order = panelState.orders.find(o => Number(o.id) === Number(orderId));
-      if (!order) return;
-
-      const oldStatus = order.status;
-      if (oldStatus === newStatus) return;
-
-      if (newStatus === 'Cancelled' && oldStatus !== 'Cancelled') {
-        panelState.walletBalance = Number((panelState.walletBalance + Number(order.charge || 0)).toFixed(2));
-        showToast(`Order #${orderId} Cancelled — ${formatRupees(order.charge)} refunded to wallet.`, 'info');
-      } else if (oldStatus === 'Cancelled' && newStatus !== 'Cancelled') {
-        panelState.walletBalance = Number(Math.max(0, panelState.walletBalance - Number(order.charge || 0)).toFixed(2));
-        showToast(`Order #${orderId} updated to ${newStatus}.`, 'success');
-      } else {
-        showToast(`Order #${orderId} status updated to ${newStatus}.`, 'success');
-      }
-
-      order.status = newStatus;
-      savePanelState();
-      refreshSummaryAndWallet();
-      renderOrdersSection();
-      renderAdminPanel();
-    }
-
-    // Admin approve/reject UTR submission
-    function handleAdminVerifyUtr(utrId, decision) {
-      const entry = panelState.utrSubmissions.find(u => Number(u.id) === Number(utrId));
-      if (!entry || entry.status !== 'Pending') return;
-
-      entry.status = decision;
-      if (decision === 'Approved') {
-        panelState.walletBalance = Number((panelState.walletBalance + Number(entry.amount || 0)).toFixed(2));
-        showToast(`UTR ${entry.utr} approved — ${formatRupees(entry.amount)} credited.`, 'success');
-      } else {
-        showToast(`UTR ${entry.utr} rejected.`, 'info');
-      }
-
-      savePanelState();
-      refreshSummaryAndWallet();
-      renderUtrSubmissions();
-      renderAdminPanel();
-    }
-
-    // Admin add new service
-    function handleAdminAddService(event) {
-      event.preventDefault();
-      const category = document.getElementById('srv-new-cat').value;
-      const rate = Number(document.getElementById('srv-new-rate').value);
-      const name = document.getElementById('srv-new-name').value.trim();
-      const min = Number(document.getElementById('srv-new-min').value);
-      const max = Number(document.getElementById('srv-new-max').value);
-      const speed = document.getElementById('srv-new-speed').value.trim() || 'Fast';
-      const desc = document.getElementById('srv-new-desc').value.trim() || 'Active service on Riyan SMM Panel.';
-
-      if (!name || !Number.isFinite(rate) || rate <= 0) {
-        showToast('Enter a valid service title and ₹ rate.', 'error');
-        return;
-      }
-      if (!Number.isInteger(min) || !Number.isInteger(max) || min <= 0 || max < min) {
-        showToast('Enter valid Min and Max quantities (Max >= Min).', 'error');
+      const client = getCurrentClient();
+      if (client) {
+        clientDash.classList.remove("hidden");
+        loggedBar.classList.remove("hidden");
+        document.getElementById("statusSubtext").textContent = "Logged in — Deposit balance and place orders";
+        renderServices();
+        renderClientTables();
         return;
       }
 
-      const nextId = panelState.services.reduce((acc, s) => Math.max(acc, Number(s.id) || 100), 100) + 1;
-      const createdService = {
-        id: nextId,
-        category,
-        name,
-        rate: Number(rate.toFixed(2)),
-        min,
-        max,
-        speed,
-        desc
-      };
-
-      panelState.services.push(createdService);
-      panelState.selectedServiceId = createdService.id;
-      savePanelState();
-
-      event.target.reset();
-      document.getElementById('srv-new-min').value = '50';
-      document.getElementById('srv-new-max').value = '100000';
-      document.getElementById('srv-new-speed').value = '10K/Hour';
-
-      setCategoryFilter(panelState.selectedCategory);
-      refreshSummaryAndWallet();
-      showToast(`Service "${createdService.name}" added.`, 'success');
+      authSec.classList.remove("hidden");
+      document.getElementById("statusSubtext").textContent = "Sign in with your Gmail & Password to add balance and place orders";
     }
 
-    // Admin save SMM API URL & API Key
-    function handleSaveSmmApi(event) {
-      event.preventDefault();
-      const url = document.getElementById('smm-api-url').value.trim();
-      const key = document.getElementById('smm-api-key').value.trim();
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value;
 
-      panelState.apiSettings = {
-        url,
-        key,
-        updatedAt: new Date().toLocaleString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          hour: '2-digit',
-          minute: '2-digit'
-        })
-      };
-
-      savePanelState();
-      syncApiFormUI();
-      showToast('SMM API credentials saved.', 'success');
-    }
-
-    // Sync SMM API form and badge
-    function syncApiFormUI() {
-      const urlInput = document.getElementById('smm-api-url');
-      const keyInput = document.getElementById('smm-api-key');
-      const badge = document.getElementById('api-badge-status');
-      const meta = document.getElementById('smm-api-saved-meta');
-
-      if (urlInput) urlInput.value = panelState.apiSettings.url || '';
-      if (keyInput) keyInput.value = panelState.apiSettings.key || '';
-
-      const configured = Boolean(panelState.apiSettings.url && panelState.apiSettings.key);
-      if (badge) {
-        badge.textContent = configured ? 'API Saved' : 'Not Saved';
-        badge.className = configured
-          ? 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emeraldacc/15 text-emerald-300 border border-emeraldacc/35'
-          : 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-panel text-slate-400 border border-line';
+      if (state.clients.some(c => c.email === email)) {
+        return showAlert("This Gmail is already registered. Please log in.", "err");
       }
 
-      if (meta) {
-        meta.textContent = panelState.apiSettings.updatedAt
-          ? `Saved at ${panelState.apiSettings.updatedAt} • ${panelState.apiSettings.url || 'Endpoint set'}`
-          : 'No SMM API URL or key saved yet.';
-      }
-    }
-
-    // Boot application
-    window.addEventListener('DOMContentLoaded', () => {
-      loadPanelState();
-      setCategoryFilter(panelState.selectedCategory);
-      refreshSummaryAndWallet();
-      renderQrBox();
-      renderUtrSubmissions();
-      renderOrdersSection();
-      renderAdminPanel();
-      syncApiFormUI();
+      state.clients.push({ email, password, balance: 0 });
+      state.session = { role: "client", email };
+      saveState();
+      this.reset();
+      showAlert("Account created and logged in!");
+      syncUI();
     });
-  </script>
-</body>
-</html>
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      
